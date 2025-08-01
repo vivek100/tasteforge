@@ -313,7 +313,7 @@ export function ChatInterface({ initialMessage, onFirstResponse }: ChatInterface
         }`}
       >
         {regularMsg.role === "assistant" && (
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center flex-shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center flex-shrink-0">
             <Zap className="w-4 h-4 text-white" />
           </div>
         )}
@@ -341,11 +341,11 @@ export function ChatInterface({ initialMessage, onFirstResponse }: ChatInterface
     <div className="h-full flex flex-col bg-slate-900">
       {/* Header */}
       <div className="p-4 border-b border-slate-800 flex items-center gap-3">
-        <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+        <div className="w-8 h-8 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-lg flex items-center justify-center">
           <Zap className="w-4 h-4 text-white" />
         </div>
         <div>
-          <h3 className="text-sm font-semibold text-white">Bleach</h3>
+          <h3 className="text-sm font-semibold text-white">TasteForge</h3>
           <p className="text-xs text-slate-400">AI Agent Builder</p>
         </div>
       </div>

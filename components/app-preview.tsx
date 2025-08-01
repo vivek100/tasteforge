@@ -2,14 +2,13 @@
 
 import { useState, useEffect } from "react"
 import { Progress } from "@/components/ui/progress"
-import { MessageSquare, Settings, Bot, Download, Github } from "lucide-react"
+import { MessageSquare, Settings, Bot, Github, Rocket } from "lucide-react"
 import type { AppState } from "@/types"
 import { simulateAgentBuilding } from "@/lib/mock-api"
 import { AgentChat } from "./agent-chat"
 import { AgentConfig } from "./agent-config"
 import { Button } from "@/components/ui/button"
-import { codeGenerator } from "@/lib/code-generator"
-import { fetchAgentConfig } from "@/lib/agent-api"
+import { DeployPopup } from "./deploy-popup"
 
 interface AppPreviewProps {
   isVisible: boolean
@@ -22,7 +21,7 @@ export function AppPreview({ isVisible }: AppPreviewProps) {
     progress: 0,
   })
   const [activeTab, setActiveTab] = useState<"chat" | "config">("chat")
-  const [downloading, setDownloading] = useState(false)
+  const [showDeployPopup, setShowDeployPopup] = useState(false)
 
   useEffect(() => {
     if (isVisible && appState.isBuilding) {
@@ -40,18 +39,6 @@ export function AppPreview({ isVisible }: AppPreviewProps) {
       })
     }
   }, [isVisible, appState.isBuilding])
-
-  const handleDownloadCode = async () => {
-    setDownloading(true)
-    try {
-      const config = await fetchAgentConfig()
-      await codeGenerator.generateAndDownload(config)
-    } catch (error) {
-      console.error("Failed togenerate code:", error)
-    } finally {
-      setDownloading(false)
-    }
-  }
 
   if (!isVisible) {
     return (
@@ -115,23 +102,22 @@ export function AppPreview({ isVisible }: AppPreviewProps) {
           </div>
         </div>
 
-        {/* Download and GitHub buttons - moved to right corner */}
+        {/* Deploy and GitHub buttons - moved to right corner */}
         {appState.isComplete && (
           <div className="flex gap-2">
             <Button
               size="sm"
               variant="outline"
-              onClick={handleDownloadCode}
-              disabled={downloading}
+              onClick={() => setShowDeployPopup(true)}
               className="bg-slate-800/50 border-slate-600 text-slate-200 hover:bg-slate-700 hover:border-slate-500 hover:text-white transition-all duration-200 text-xs px-3 py-1.5 h-8 font-medium"
             >
-              <Download className="w-3.5 h-3.5 mr-1.5" />
-              {downloading ? "Generating..." : "Download Agent Code"}
+              <Rocket className="w-3.5 h-3.5 mr-1.5" />
+              Deploy Agent
             </Button>
             <Button
               size="sm"
               variant="outline"
-              onClick={() => window.open("https://github.com/vivek100/bleachAgentBuilder", "_blank")}
+              onClick={() => window.open("https://github.com/vivek100/tasteforge", "_blank")}
               className="bg-slate-800/50 border-slate-600 text-slate-200 hover:bg-slate-700 hover:border-slate-500 hover:text-white transition-all duration-200 text-xs px-3 py-1.5 h-8 font-medium"
             >
               <Github className="w-3.5 h-3.5 mr-1.5" />
@@ -143,6 +129,8 @@ export function AppPreview({ isVisible }: AppPreviewProps) {
 
       {/* Tab Content - constrained height */}
       <div className="flex-1 min-h-0 animate-fade-in">{activeTab === "chat" ? <AgentChat /> : <AgentConfig />}</div>
+      {/* Add at the end of the component, before the closing div */}
+      <DeployPopup isOpen={showDeployPopup} onClose={() => setShowDeployPopup(false)} />
     </div>
   )
 }

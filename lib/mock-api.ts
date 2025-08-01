@@ -1,20 +1,16 @@
 export const mockPrompts = [
   {
     id: "1",
-    title: "Customer support agent",
-    description: "AI agent to handle customer inquiries and support tickets",
+    title: "Taste-based Travel Agent",
+    description: "AI agent that creates personalized travel plans based on user interests and cultural preferences",
   },
   {
     id: "2",
-    title: "Sales assistant agent",
-    description: "Agent to qualify leads and schedule meetings",
+    title: "Lifestyle Shopping Assistant",
+    description: "Agent that helps users discover fashion and lifestyle products based on taste and trends",
   },
-  {
-    id: "3",
-    title: "HR onboarding agent",
-    description: "Guide new employees through onboarding process",
-  },
-]
+];
+
 
 interface ToolCall {
   id: string
@@ -32,26 +28,25 @@ interface AgentBuildingStep {
 }
 
 export const getAgentBuildingFlow = (userMessage: string): AgentBuildingStep[] => {
-  const isDataProcessing = userMessage.toLowerCase().includes("data") || userMessage.toLowerCase().includes("api")
-  const isCustomerSupport =
-    userMessage.toLowerCase().includes("customer") || userMessage.toLowerCase().includes("support")
+  const isTravel = userMessage.toLowerCase().includes("travel") || userMessage.toLowerCase().includes("trip");
+  const isEcomm = userMessage.toLowerCase().includes("shop") || userMessage.toLowerCase().includes("fashion");
 
-  if (isDataProcessing) {
+  if (isTravel) {
     return [
       {
         step: 1,
-        description: "Analyzing requirements and determining agent capabilities",
+        description: "Analyzing user preferences and travel goals",
         toolCalls: [
           {
             id: "req_001",
-            name: "requirements_analyzer",
-            description: "Analyzing the request to understand agent requirements",
+            name: "taste_insight_analyzer",
+            description: "Analyzing user message to identify preferences",
             parameters: { request: userMessage },
             result: {
-              purpose: "Fetches data from APIs and performs analysis",
-              main_capabilities: ["API data fetching", "Data analysis", "Report generation"],
-              suggested_tools: ["fetch_api_data", "analyze_data"],
-              complexity: "medium",
+              preferences: ["culture", "local cuisine", "beaches"],
+              travel_days: 5,
+              destination: "Italy",
+              suggested_tools: ["qloo_insight_tool", "get_itinerary", "show_map"],
             },
           },
         ],
@@ -59,24 +54,18 @@ export const getAgentBuildingFlow = (userMessage: string): AgentBuildingStep[] =
       },
       {
         step: 2,
-        description: "Planning agent architecture and structure",
+        description: "Registering agent and defining structure",
         toolCalls: [
           {
             id: "arch_001",
-            name: "architecture_planner",
-            description: "Designing the optimal agent architecture",
-            parameters: { request: userMessage },
+            name: "agent_initializer",
+            description: "Initializing travel planning assistant",
+            parameters: { user_prompt: userMessage },
             result: {
-              main_agent_name: "data_processor",
-              agents: [
-                {
-                  name: "data_processor",
-                  type: "llm_agent",
-                  purpose: "Processes data from APIs",
-                  tools_needed: ["fetch_api_data", "analyze_data"],
-                  sub_agents: [],
-                },
-              ],
+              agent_name: "TravelTasteAgent",
+              type: "taste_based_agent",
+              supported_domains: ["travel", "experiences"],
+              tools: ["qloo_insight_tool", "get_itinerary", "render_ui"],
             },
           },
         ],
@@ -84,134 +73,96 @@ export const getAgentBuildingFlow = (userMessage: string): AgentBuildingStep[] =
       },
       {
         step: 3,
-        description: "Creating project structure and metadata",
+        description: "Setting up tools for recommendations and actions",
         toolCalls: [
           {
-            id: "proj_001",
-            name: "create_project",
-            description: "Setting up the agent project foundation",
+            id: "tool_001",
+            name: "qloo_insight_tool",
+            description: "Connects to Qloo API to derive taste preferences",
             parameters: {
-              session_id: "session_20250124_143022",
-              project_name: "data_processor_agent",
-              description: "Agent that fetches and analyzes API data",
-              version: "1.0.0",
+              inputs: ["destination", "interest"],
             },
-            result: { status: "success", project_id: "proj_data_001" },
+            result: {
+              tool_name: "qloo_insight_tool",
+              status: "ready",
+              capabilities: ["cultural insights", "taste graph relevance"],
+            },
           },
           {
-            id: "meta_001",
-            name: "update_project_metadata",
-            description: "Configuring project settings",
+            id: "tool_002",
+            name: "get_itinerary",
+            description: "Generates day-by-day travel plan with places and activities",
             parameters: {
-              session_id: "session_20250124_143022",
-              main_agent: "data_processor",
+              location: "Italy",
+              preferences: ["culture", "beaches"],
             },
-            result: { status: "updated" },
+            result: {
+              tool_name: "get_itinerary",
+              status: "ready",
+              capabilities: ["multi-day plans", "activity selection"],
+            },
+          },
+        ],
+        delay: 2000,
+      },
+      {
+        step: 4,
+        description: "Defining supported UI components for user interaction",
+        toolCalls: [
+          {
+            id: "ui_001",
+            name: "ui_registry",
+            description: "Registers components like itinerary, maps, action buttons",
+            parameters: {
+              components: ["ItineraryCard", "Map", "Button", "PhotoGallery"],
+            },
+            result: {
+              registered: ["ItineraryCard", "Map", "Button", "PhotoGallery"],
+            },
           },
         ],
         delay: 1500,
       },
       {
-        step: 4,
-        description: "Building the main agent with specialized capabilities",
-        toolCalls: [
-          {
-            id: "agent_001",
-            name: "agent_builder",
-            description: "Creating the data processing agent",
-            parameters: {
-              request:
-                "Build agent: data_processor - Processes data from APIs using fetch_api_data and analyze_data tools",
-              session_id: "session_20250124_143022",
-            },
-            result: {
-              agent_name: "data_processor",
-              type: "llm_agent",
-              capabilities: ["API integration", "Data analysis", "Report generation"],
-              status: "created",
-            },
-          },
-        ],
-        delay: 2200,
-      },
-      {
         step: 5,
-        description: "Creating specialized tools for data operations",
+        description: "Finalizing travel agent configuration",
         toolCalls: [
           {
-            id: "tool_001",
-            name: "tool_builder",
-            description: "Building API data fetching tool",
+            id: "cfg_001",
+            name: "generate_agent_config",
+            description: "Assembling travel agent JSON config",
             parameters: {
-              request: "Build tool: fetch_api_data - Fetches data from API endpoints with authentication",
-              session_id: "session_20250124_143022",
+              name: "TravelTasteAgent",
+              tools: ["qloo_insight_tool", "get_itinerary"],
+              ui_components: ["ItineraryCard", "Map", "PhotoGallery"],
+              capabilities: ["taste-based planning", "personalized itinerary"],
             },
             result: {
-              tool_name: "fetch_api_data",
-              type: "custom_function",
-              capabilities: ["HTTP requests", "Authentication", "Error handling"],
-              status: "created",
-            },
-          },
-          {
-            id: "tool_002",
-            name: "tool_builder",
-            description: "Building data analysis tool",
-            parameters: {
-              request: "Build tool: analyze_data - Analyzes fetched data and generates insights",
-              session_id: "session_20250124_143022",
-            },
-            result: {
-              tool_name: "analyze_data",
-              type: "custom_function",
-              capabilities: ["Statistical analysis", "Pattern detection", "Report generation"],
-              status: "created",
+              config_id: "agent_travel_001",
+              ready_for_preview: true,
             },
           },
         ],
-        delay: 2500,
+        delay: 1500,
       },
-      {
-        step: 6,
-        description: "Generating production-ready agent code",
-        toolCalls: [
-          {
-            id: "gen_001",
-            name: "generate_agent_code",
-            description: "Creating deployable Python code",
-            parameters: {
-              session_id: "session_20250124_143022",
-              output_base_dir: "./generated_agents",
-              validate_config: true,
-            },
-            result: {
-              files_generated: ["agent.py", "requirements.txt", "README.md", ".env.example"],
-              validation_status: "passed",
-              ready_for_deployment: true,
-            },
-          },
-        ],
-        delay: 1800,
-      },
-    ]
+    ];
   }
-
-  // Customer support flow
+  console.log(isTravel, isEcomm)
+  // Fallback to e-commerce assistant flow
   return [
     {
       step: 1,
-      description: "Analyzing customer support requirements",
+      description: "Understanding shopping preferences and style cues",
       toolCalls: [
         {
           id: "req_002",
-          name: "requirements_analyzer",
-          description: "Understanding customer support needs",
+          name: "taste_insight_analyzer",
+          description: "Analyzing fashion and lifestyle taste preferences",
           parameters: { request: userMessage },
           result: {
-            purpose: "Handles customer inquiries with empathy and efficiency",
-            main_capabilities: ["Ticket management", "Knowledge base search", "Escalation handling"],
-            suggested_tools: ["search_knowledge_base", "create_ticket", "escalate_issue"],
-            complexity: "medium",
+            preferences: ["minimalist fashion", "Gen Z", "trending"],
+            category: "footwear",
+            suggested_tools: ["qloo_insight_tool", "get_trending_products", "add_to_cart"],
           },
         },
       ],
@@ -219,126 +170,96 @@ export const getAgentBuildingFlow = (userMessage: string): AgentBuildingStep[] =
     },
     {
       step: 2,
-      description: "Designing multi-agent support architecture",
+      description: "Setting up lifestyle shopping assistant",
       toolCalls: [
         {
           id: "arch_002",
-          name: "architecture_planner",
-          description: "Planning customer support workflow",
-          parameters: { request: userMessage },
+          name: "agent_initializer",
+          description: "Defining core capabilities for fashion agent",
+          parameters: { user_prompt: userMessage },
           result: {
-            main_agent_name: "support_coordinator",
-            agents: [
-              {
-                name: "support_coordinator",
-                type: "sequential_agent",
-                purpose: "Coordinates customer support workflow",
-                sub_agents: ["inquiry_classifier", "issue_resolver", "escalation_handler"],
-              },
-            ],
+            agent_name: "StyleTasteAgent",
+            tools: ["qloo_insight_tool", "get_trending_products", "add_to_cart"],
+            supported_domains: ["ecommerce", "lifestyle"],
           },
         },
       ],
-      delay: 2000,
+      delay: 1800,
     },
     {
       step: 3,
-      description: "Setting up customer support project",
-      toolCalls: [
-        {
-          id: "proj_002",
-          name: "create_project",
-          description: "Initializing support agent project",
-          parameters: {
-            session_id: "session_20250124_144515",
-            project_name: "customer_support_workflow",
-            description: "Multi-agent customer support system",
-            version: "1.0.0",
-          },
-          result: { status: "success", project_id: "proj_support_001" },
-        },
-      ],
-      delay: 1200,
-    },
-    {
-      step: 4,
-      description: "Building specialized support agents",
-      toolCalls: [
-        {
-          id: "agent_002",
-          name: "agent_builder",
-          description: "Creating inquiry classification agent",
-          parameters: {
-            request: "Build agent: inquiry_classifier - Classifies customer inquiries by type and urgency",
-            session_id: "session_20250124_144515",
-          },
-          result: { agent_name: "inquiry_classifier", status: "created" },
-        },
-        {
-          id: "agent_003",
-          name: "agent_builder",
-          description: "Creating issue resolution agent",
-          parameters: {
-            request: "Build agent: issue_resolver - Resolves customer issues using knowledge base",
-            session_id: "session_20250124_144515",
-          },
-          result: { agent_name: "issue_resolver", status: "created" },
-        },
-      ],
-      delay: 2800,
-    },
-    {
-      step: 5,
-      description: "Creating customer support tools",
+      description: "Registering tools for product discovery and cart actions",
       toolCalls: [
         {
           id: "tool_003",
-          name: "tool_builder",
-          description: "Building knowledge base search tool",
+          name: "get_trending_products",
+          description: "Finds trending items based on taste signals",
           parameters: {
-            request: "Build tool: search_knowledge_base - Searches company knowledge base for solutions",
-            session_id: "session_20250124_144515",
+            category: "shoes",
+            taste_tags: ["gen z", "bold", "chunky"],
           },
-          result: { tool_name: "search_knowledge_base", status: "created" },
+          result: {
+            tool_name: "get_trending_products",
+            status: "ready",
+            capabilities: ["product filtering", "taste ranking"],
+          },
         },
         {
           id: "tool_004",
-          name: "tool_builder",
-          description: "Building ticket creation tool",
-          parameters: {
-            request: "Build tool: create_ticket - Creates support tickets for complex issues",
-            session_id: "session_20250124_144515",
+          name: "add_to_cart",
+          description: "Mock tool to simulate add-to-cart for products",
+          parameters: { product_id: "123" },
+          result: {
+            status: "success",
+            message: "Product added to cart",
           },
-          result: { tool_name: "create_ticket", status: "created" },
         },
       ],
       delay: 2200,
     },
     {
-      step: 6,
-      description: "Finalizing customer support system",
+      step: 4,
+      description: "Configuring product display UI components",
       toolCalls: [
         {
-          id: "gen_002",
-          name: "generate_agent_code",
-          description: "Generating complete support system code",
+          id: "ui_002",
+          name: "ui_registry",
+          description: "Registers product listing and action components",
           parameters: {
-            session_id: "session_20250124_144515",
-            output_base_dir: "./generated_agents",
-            validate_config: true,
+            components: ["ProductList", "Rating", "Button", "CartSummary"],
           },
           result: {
-            files_generated: ["agent.py", "requirements.txt", "README.md", ".env.example"],
-            agents_created: 3,
-            tools_created: 4,
-            ready_for_deployment: true,
+            registered: ["ProductList", "Rating", "Button"],
           },
         },
       ],
-      delay: 2000,
+      delay: 1500,
     },
-  ]
-}
+    {
+      step: 5,
+      description: "Generating shopping assistant configuration",
+      toolCalls: [
+        {
+          id: "cfg_002",
+          name: "generate_agent_config",
+          description: "Assembling e-commerce assistant JSON config",
+          parameters: {
+            name: "StyleTasteAgent",
+            tools: ["qloo_insight_tool", "get_trending_products", "add_to_cart"],
+            ui_components: ["ProductList", "Rating", "Button"],
+            capabilities: ["taste-based shopping", "cart integration"],
+          },
+          result: {
+            config_id: "agent_style_001",
+            ready_for_preview: true,
+          },
+        },
+      ],
+      delay: 1400,
+    },
+  ];
+};
+
 
 export const simulateAgentBuildingWithSteps = async (
   userMessage: string,

@@ -7,18 +7,18 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Download, Settings, Network, Save, X, Key, Info } from "lucide-react"
+import { Settings, Network, Save, X, Key, Info, Rocket } from "lucide-react"
 import { AgentGraph } from "./agent-graph"
 import { CodeEditor } from "./code-editor"
 import { TipTapEditor } from "./tiptap-editor"
-import type { AgentProjectConfig, AgentConfig, ToolConfig } from "@/types/agent-config"
+import type { AgentProjectConfig } from "@/types/agent-config"
 import { fetchAgentConfig, updateAgent, updateTool } from "@/lib/agent-api"
-import { codeGenerator } from "@/lib/code-generator"
+import { DeployPopup } from "./deploy-popup"
 
 interface EditingState {
   type: "agent" | "tool" | null
   id: string | null
-  data: AgentConfig | ToolConfig | null
+  data: any | null
 }
 
 export function AgentConfig() {
@@ -30,7 +30,7 @@ export function AgentConfig() {
     data: null,
   })
   const [saving, setSaving] = useState(false)
-  const [downloading, setDownloading] = useState(false)
+  const [showDeployPopup, setShowDeployPopup] = useState(false)
 
   useEffect(() => {
     const loadConfig = async () => {
@@ -77,7 +77,7 @@ export function AgentConfig() {
     setSaving(true)
     try {
       if (editingState.type === "agent") {
-        const agentData = editingState.data as AgentConfig
+        const agentData = editingState.data
         await updateAgent(editingState.id, agentData)
         setConfig({
           ...config,
@@ -87,7 +87,7 @@ export function AgentConfig() {
           },
         })
       } else if (editingState.type === "tool") {
-        const toolData = editingState.data as ToolConfig
+        const toolData = editingState.data
         await updateTool(editingState.id, toolData)
         setConfig({
           ...config,
@@ -111,26 +111,13 @@ export function AgentConfig() {
     setEditingState({ type: null, id: null, data: null })
   }
 
-  const updateEditingData = (updates: Partial<AgentConfig | ToolConfig>) => {
+  const updateEditingData = (updates: Partial<any>) => {
     if (!editingState.data) return
 
     setEditingState({
       ...editingState,
       data: { ...editingState.data, ...updates },
     })
-  }
-
-  const handleDownloadCode = async () => {
-    if (!config) return
-
-    setDownloading(true)
-    try {
-      await codeGenerator.generateAndDownload(config)
-    } catch (error) {
-      console.error("Failed to generate code:", error)
-    } finally {
-      setDownloading(false)
-    }
   }
 
   if (loading) {
@@ -152,8 +139,8 @@ export function AgentConfig() {
     )
   }
 
-  const editingAgent = editingState.type === "agent" ? (editingState.data as AgentConfig) : null
-  const editingTool = editingState.type === "tool" ? (editingState.data as ToolConfig) : null
+  const editingAgent = editingState.type === "agent" ? editingState.data : null
+  const editingTool = editingState.type === "tool" ? editingState.data : null
 
   return (
     <div className="h-full bg-slate-50 flex flex-col">
@@ -166,9 +153,9 @@ export function AgentConfig() {
                 <p className="text-slate-600 text-sm">{config.description}</p>
               </div>
               <div className="flex gap-2">
-                <Button size="sm" onClick={handleDownloadCode} disabled={downloading}>
-                  <Download className="w-4 h-4 mr-2" />
-                  {downloading ? "Generating..." : "Download Code"}
+                <Button size="sm" onClick={() => setShowDeployPopup(true)}>
+                  <Rocket className="w-4 h-4 mr-2" />
+                  Deploy Agent
                 </Button>
               </div>
             </div>
@@ -483,6 +470,7 @@ export function AgentConfig() {
           </div>
         </Tabs>
       </div>
+      <DeployPopup isOpen={showDeployPopup} onClose={() => setShowDeployPopup(false)} />
     </div>
   )
 }
