@@ -1,144 +1,141 @@
-# TasteForge - AI Agent Builder
+# TasteForge – AI Agent Builder
 
-TasteForge is a sophisticated AI-powered agent builder that allows users to create intelligent AI agents through natural conversation. The application provides a visual interface for building, configuring, and testing AI agents with custom tools and capabilities, specifically focused on taste-driven experiences.
+TasteForge is a sophisticated AI-powered agent builder that allows users to create intelligent AI agents through natural conversation. The application provides a visual interface for building, configuring, and testing AI agents with custom tools and capabilities, specifically focused on **taste-driven experiences powered by Qloo**.
 
-## 🚀 Features
+## Features
 
 ### Core Functionality
-- **Conversational Agent Building**: Describe your agent requirements in natural language
-- **Visual Architecture**: Interactive graph showing agent relationships and tool connections
-- **Live Configuration**: Real-time editing of agent properties, instructions, and tools
-- **Agent Testing**: Built-in chat interface to test created agents
-- **Multi-Agent Workflows**: Support for complex agent hierarchies and tool chains
-- **Code Generation**: Automatic Python code generation for deployment
+
+* **Conversational Agent Building**: Describe your agent requirements in natural language
+* **Visual Architecture**: Interactive graph showing agent relationships and tool connections
+* **Live Configuration**: Real-time editing of agent properties, instructions, and tools
+* **Agent Testing**: Built-in chat interface to test created agents
+* **Multi-Agent Workflows**: Support for complex agent hierarchies and tool chains
+* **Code Generation**: Automatic Python code generation for deployment
 
 ### Agent Types Supported
-- **LLM Agent**: Single AI model with tools and instructions
-- **Sequential Agent**: Executes sub-agents in sequence
-- **Parallel Agent**: Executes sub-agents in parallel
-- **Loop Agent**: Repeats sub-agent execution until condition met
+
+* **LLM Agent**: Single AI model with tools and instructions
+* **Sequential Agent**: Executes sub-agents in sequence
+* **Parallel Agent**: Executes sub-agents in parallel
+* **Loop Agent**: Repeats sub-agent execution until condition met
 
 ### Tool Integration
-- **Builtin Tools**: Pre-defined tools (Google Search, URL Context, Memory, etc.)
-- **Custom Function Tools**: User-defined Python functions with custom logic
-- **Taste-based Tools**: Specialized tools for preference analysis and personalization
 
-## 🛠 Tech Stack
+* **Builtin Tools**: Pre-defined tools (e.g., Memory, Google Search, URL Context)
+* **Custom Function Tools**: User-defined Python functions with custom logic
+* **Taste-Based Tools with Qloo**: Integrated Qloo APIs to generate taste profiles, cultural affinities, and personalized insights for agents
 
-- **Framework**: Next.js 15 with App Router
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **UI Components**: shadcn/ui with Radix UI primitives
-- **State Management**: React hooks (useState, useEffect)
-- **Code Generation**: JSZip for downloadable agent code
-- **Graph Visualization**: ReactFlow for agent architecture visualization
-- **Rich Text Editing**: TipTap for instruction editing
+## Tech Stack
 
-## 📦 Installation
+* **Framework**: Next.js 15 with App Router
+* **Language**: TypeScript
+* **Styling**: Tailwind CSS
+* **UI Components**: shadcn/ui with Radix UI primitives
+* **State Management**: React hooks (useState, useEffect)
+* **Code Generation**: JSZip for downloadable agent code
+* **Graph Visualization**: ReactFlow for agent architecture visualization
+* **Rich Text Editing**: TipTap for instruction editing
+
+## Installation
 
 ### Prerequisites
-- Node.js 18+ 
-- npm or yarn
+
+* Node.js 18+
+* npm or yarn
 
 ### Setup
-1. Clone the repository:
-\`\`\`bash
+
+```bash
 git clone https://github.com/your-username/tasteforge.git
 cd tasteforge
-\`\`\`
-
-2. Install dependencies:
-\`\`\`bash
 npm install
-\`\`\`
-
-3. Run the development server:
-\`\`\`bash
 npm run dev
-\`\`\`
+```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+Then open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## 🏗 Project Structure
+## Project Structure
 
-\`\`\`
+```
 ├── app/
-│   ├── page.tsx                 # Main application entry point
-│   ├── layout.tsx              # Root layout with theme provider
-│   └── globals.css             # Global styles and CSS variables
+│   ├── page.tsx
+│   ├── layout.tsx
+│   └── globals.css
 ├── components/
-│   ├── landing-page.tsx        # Initial landing page with prompt suggestions
-│   ├── chat-interface.tsx      # AI conversation interface for building agents
-│   ├── app-preview.tsx         # Preview panel with chat/config tabs
-│   ├── agent-chat.tsx          # Test chat interface for created agents
-│   ├── agent-config.tsx        # Visual configuration interface
-│   ├── agent-graph.tsx         # ReactFlow graph visualization
-│   ├── code-editor.tsx         # Python code editor with syntax highlighting
-│   ├── tiptap-editor.tsx       # Rich text editor for agent instructions
-│   ├── deploy-popup.tsx        # Deployment booking interface
-│   └── ui/                     # Reusable UI components
+│   ├── landing-page.tsx
+│   ├── chat-interface.tsx
+│   ├── app-preview.tsx
+│   ├── agent-chat.tsx
+│   ├── agent-config.tsx
+│   ├── agent-graph.tsx
+│   ├── code-editor.tsx
+│   ├── tiptap-editor.tsx
+│   ├── deploy-popup.tsx
+│   └── ui/
 ├── lib/
-│   ├── mock-api.ts             # Mock API responses and simulation logic
-│   ├── agent-api.ts            # Agent configuration API functions
-│   └── code-generator.ts       # Python code generation logic
+│   ├── agent-api.ts
+│   └── code-generator.ts
 ├── types/
-│   ├── index.ts                # Basic application types
-│   └── agent-config.ts         # Agent and tool configuration types
-└── docs/                       # Comprehensive documentation
-\`\`\`
+│   ├── index.ts
+│   └── agent-config.ts
+└── docs/
+```
 
-## 🎯 Usage
+## Usage
 
 ### Building Your First Agent
 
-1. **Start with Natural Language**: Describe what you want your agent to do
-   - "Create a travel planning agent that uses taste preferences"
-   - "Build a customer support agent for e-commerce"
-   - "Make a data analysis agent for sales reports"
+1. **Start with Natural Language**:
 
-2. **Watch the Building Process**: The system will show you step-by-step progress:
-   - Requirements analysis
-   - Architecture planning
-   - Agent creation
-   - Tool integration
-   - Code generation
+   * "Create a travel agent that uses taste preferences and cultural insights"
+   * "Build a shopping assistant that recommends products by style"
+   * "Make a restaurant finder for foodies"
 
-3. **Test Your Agent**: Use the chat interface to interact with your created agent
+2. **Watch the System Build It**:
 
-4. **Configure and Customize**: Use the visual configuration interface to:
-   - Edit agent instructions
-   - Modify tool functions
-   - Adjust agent relationships
-   - Update project settings
+   * Parses requirements and preferences
+   * Connects relevant tools, including Qloo’s taste insight API
+   * Configures agents and UI components
 
-5. **Deploy**: Book a deployment consultation or download the generated code
+3. **Test the Agent**: Interact with the agent through the integrated chat
+
+4. **Customize & Expand**:
+
+   * Edit instructions and personality
+   * Add or remove tools like Qloo, itinerary planning, product fetch, etc.
+   * Modify UI component behaviors
+
+5. **Deploy**: Download code or book a deployment setup
 
 ### Example Agent Types
 
 #### Travel Taste Agent
-\`\`\`
+
+```text
 "Create a travel agent that uses cultural taste insights to plan personalized itineraries"
-\`\`\`
-- Analyzes user preferences using taste signals
-- Generates multi-day itineraries
-- Provides interactive booking interface
-- Includes cultural recommendations
+```
+
+* Leverages Qloo API to extract taste-based preferences
+* Generates contextual itineraries using those tastes
+* Shows maps, cards, and travel summaries
+* Allows users to confirm bookings via chat
 
 #### Lifestyle Shopping Assistant
-\`\`\`
-"Build a shopping agent that recommends products based on style preferences"
-\`\`\`
-- Extracts fashion taste profiles
-- Finds trending products
-- Provides add-to-cart functionality
-- Offers personalized recommendations
 
-## 🔧 Configuration
+```text
+"Build a shopping agent that recommends products based on style preferences"
+```
+
+* Uses Qloo insights to find cultural alignment (e.g. Gen Z fashion)
+* Shows product lists and lets users add to cart
+* Reacts to style cues and feedback in conversation
+
+## Configuration
 
 ### Environment Variables
-The application uses mock data by default, but you can configure real integrations:
 
-\`\`\`env
+```env
 # Qloo API for taste insights
 QLOO_API_KEY=your-qloo-api-key
 
@@ -147,92 +144,84 @@ OPENAI_API_KEY=your-openai-api-key
 
 # Other integrations
 GOOGLE_SEARCH_API_KEY=your-google-api-key
-\`\`\`
+```
 
 ### Customization
-- **Themes**: Modify `tailwind.config.ts` for custom color schemes
-- **Agent Types**: Extend `types/agent-config.ts` for new agent types
-- **Tools**: Add custom tools in the configuration interface
-- **UI Components**: Customize components in `components/ui/`
 
-## 🚀 Deployment
+* **Themes**: Customize `tailwind.config.ts`
+* **Agent Types**: Extend via `types/agent-config.ts`
+* **Tools**: Define new tools in the builder
+* **UI Components**: Create custom visual elements for agents to render
 
-### Development
-\`\`\`bash
+## Deployment
+
+### Local Development
+
+```bash
 npm run dev
-\`\`\`
+```
 
-### Production Build
-\`\`\`bash
+### Production
+
+```bash
 npm run build
 npm start
-\`\`\`
+```
 
 ### Deploy to Vercel
-\`\`\`bash
+
+```bash
 npx vercel
-\`\`\`
+```
 
-The application is optimized for deployment on Vercel with automatic builds and deployments.
+Supports automatic previews and deployment pipelines.
 
-## 📚 Documentation
+## Documentation
 
-Comprehensive documentation is available in the `/docs` folder:
+See the `/docs` folder for:
 
-- **[Application Overview](docs/APPLICATION_OVERVIEW.md)**: High-level architecture and features
-- **[Page Flows](docs/PAGE_FLOWS.md)**: Navigation and user journey documentation
-- **[Mock Flows](docs/MOCK_FLOWS.md)**: API simulation and data flow details
-- **[Chat Interface](docs/CHAT_INTERFACE.md)**: Conversation system documentation
-- **[Config Interface](docs/CONFIG_INTERFACE.md)**: Visual configuration system
-- **[Component Details](docs/COMPONENT_DETAILS.md)**: Individual component documentation
-- **[Implementation Guide](docs/IMPLEMENTATION_GUIDE.md)**: Step-by-step recreation guide
+* Application architecture
+* Configuration options
+* Agent building workflow
+* Tool and UI integration
+* Deployment and extension guide
 
-## 🤝 Contributing
+## Contributing
 
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/amazing-feature`
-3. Commit your changes: `git commit -m 'Add amazing feature'`
-4. Push to the branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
+1. Fork this repo
+2. Create a branch: `git checkout -b feature/xyz`
+3. Commit: `git commit -m "Add xyz"`
+4. Push: `git push origin feature/xyz`
+5. Submit a PR
 
-### Development Guidelines
-- Follow TypeScript best practices
-- Use Tailwind CSS for styling
-- Maintain component modularity
-- Add proper error handling
-- Include comprehensive documentation
+## License
 
-## 📄 License
+MIT License — see [LICENSE](LICENSE)
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## Acknowledgments
 
-## 🙏 Acknowledgments
+* Next.js, Vercel, Tailwind CSS
+* Radix UI and shadcn/ui
+* ReactFlow and TipTap
+* Qloo for enabling cultural taste intelligence
 
-- **Next.js Team** for the excellent React framework
-- **Vercel** for hosting and deployment platform
-- **Radix UI** for accessible component primitives
-- **Tailwind CSS** for utility-first styling
-- **ReactFlow** for graph visualization capabilities
-- **TipTap** for rich text editing functionality
+## Support
 
-## 📞 Support
+* Open issues on GitHub
+* Browse `/docs`
+* Use in-app Deploy button for setup support
 
-- **Documentation**: Check the `/docs` folder for detailed guides
-- **Issues**: Report bugs and feature requests on GitHub Issues
-- **Deployment**: Book a consultation call through the app's Deploy button
-- **Community**: Join discussions in GitHub Discussions
+## Roadmap
 
-## 🔮 Roadmap
-
-- [ ] Real API integrations (Qloo, OpenAI, etc.)
-- [ ] Advanced agent templates
-- [ ] Multi-language support
-- [ ] Enhanced visualization options
-- [ ] Collaborative editing features
-- [ ] Advanced deployment options
-- [ ] Performance monitoring
-- [ ] A/B testing capabilities
+* [ ] Live agent analytics
+* [ ] Embedded SDKs for travel and shopping sites
+* [ ] User training for long-term memory
+* [ ] Agent marketplace
+* [ ] Multi-language UI and agents
+* [ ] Collaboration and handoff workflows
 
 ---
 
-**TasteForge** - Building the future of taste-driven AI agents, one conversation at a time.
+**TasteForge** – Build taste-aware, intelligent AI agents for your website in minutes with the power of Qloo.
+
+Let me know if you’d like a version optimized for Devpost summary, or auto-generate a short description from this!
